@@ -5,14 +5,14 @@
 	gap: 0.5rem;
 	list-style: none;
 
-	> li { display: flex; }
+	> li { display: flex; min-width: 0; }
 }
 
 .card {
+	position: relative;
 	display: flex;
 	width: 100%;
 	align-items: flex-start;
-	gap: 0.625rem;
 	padding: 0.75rem;
 	border-width: 1px;
 	border-radius: 0.25rem;
@@ -22,10 +22,11 @@
 	transition: 0.1s var(--ease);
 	transition-property: color, background-color, border-color;
 
-	&:focus-visible { border-color: var(--link); box-shadow: var(--ring); }
+	&:focus-visible, &:has(.cardLink:focus-visible) { border-color: var(--link); box-shadow: var(--ring); }
 
-	/* the external link icon */
-	> svg { width: 0.75rem; height: 0.75rem; color: var(--muted-foreground); }
+	/* external link icon in top-right so it doesn't narrow the card body below the title */
+	> svg { position: absolute; top: 0.75rem; right: 0.75rem; width: 0.75rem; height: 0.75rem; color: var(--muted-foreground); }
+	&:has(> svg) :is(h2, h3) { padding-right: 1.375rem; }
 
 	:is(h2, h3) {
 		display: flex;
@@ -40,22 +41,25 @@
 
 	/* hover styles also show while pressing, for touch screens */
 	@media (hover: hover) {
-		&:hover {
+		&:hover:not(:has([data-card-action]:hover)) {
 			background-color: var(--muted);
 			:is(h2, h3) { color: var(--muted-foreground); svg { color: var(--foreground); } }
 		}
 	}
 
-	&:active {
+	&:active:not(:has([data-card-action]:active)) {
 		background-color: var(--muted);
 		:is(h2, h3) { color: var(--muted-foreground); svg { color: var(--foreground); } }
 	}
 }
 
+.cardLink { outline-style: none; &::after { content: ''; position: absolute; inset: 0; } }
+
 /* everything but the external link icon; the text under the title is muted */
 .body {
 	display: flex;
 	height: 100%;
+	min-width: 0;
 	flex: 1;
 	flex-direction: column;
 	gap: 0.25rem;

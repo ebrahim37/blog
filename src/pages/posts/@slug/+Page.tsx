@@ -15,7 +15,7 @@ export default ({ path }: { path: string }) => {
 			<Meta title={post.title} description={post.subtitle} />
 			<header className={styles.header}>
 				<div className={styles.info}>
-					<FormattedDate timestamp={post.timestamp} />
+					<span>{post.wip && 'expected '}<FormattedDate timestamp={post.timestamp} /></span>
 					<span>{post.minutes} min read</span>
 				</div>
 				<h1>{post.title}</h1>

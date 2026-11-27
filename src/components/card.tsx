@@ -11,10 +11,10 @@ export const CardList = ({ className, children }: { className?: string, children
 	</ul>
 );
 
-// a bordered link, titled by the <h2> or <h3> among its children
-export const Card = ({ external, children, ...props }: LinkProps) => (
-	<a className={styles.card} {...external && newTab} {...props}>
-		<div className={styles.body}>{children}</div>
-		{external && <Icon icon={ExternalLink} />}
-	</a>
-);
+// a bordered link, titled by the <h2> or <h3> among its children; omit href when nesting action links
+export const Card = ({ external, hideIcon, href, children, ...props }: LinkProps & { hideIcon?: boolean }) => {
+	const inner = <><div className={styles.body}>{children}</div>{external && !hideIcon && <Icon icon={ExternalLink} />}</>;
+	return href ? <a className={styles.card} href={href} {...external && newTab} {...props}>{inner}</a> : <div className={styles.card}>{inner}</div>;
+};
+
+export const CardLink = ({ external, ...props }: LinkProps) => <a className={styles.cardLink} {...external && newTab} {...props} />;

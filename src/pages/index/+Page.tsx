@@ -5,7 +5,7 @@ import { POSTS } from '@/posts.ts';
 
 export default () => (
 	<>
-		<Meta title='Blog' description="Ebrahim's Blog" />
+		<Meta title='blog' description='Writing about software engineering, Linux infrastructure, self-hosting, and embedded hardware.' />
 		<h1>posts/</h1>
 		<CardList>
 			{POSTS.map(post => <PostCard key={post.slug} post={post} />)}

@@ -46,6 +46,8 @@
 		border-width: 1px;
 		border-radius: 0.25rem;
 	}
+	/* tall photos stay about a screen high, centered */
+	figure :is(img, video) { max-height: 30rem; }
 	figcaption { margin-top: 0.25rem; text-align: center; font-size: 0.85rem; color: var(--muted-foreground); }
 	table { width: 100%; margin-block: 1rem; border-collapse: collapse; font: 0.875rem/1.7 var(--sans); }
 	:is(th, td) {

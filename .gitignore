@@ -3,4 +3,5 @@ pnpm-lock.yaml
 .pnpm-store/
 
 .claude/
+.agents
 .playwright/

@@ -7,12 +7,15 @@ export const POSTS = Object.entries(files)
 	.map(([file, source]) => {
 		const { data, content } = matter(source);
 		const slug = file.slice('/posts/'.length, -'.md'.length);
+		// a work-in-progress post: its timestamp is when it's expected to be finished
+		const wip = data.wip === true;
 		return {
 			slug,
 			href: `/posts/${slug}`,
-			title: data.title as string,
+			title: wip ? `WIP: ${data.title}` : data.title as string,
 			subtitle: data.subtitle as string,
 			timestamp: data.timestamp as number,
+			wip,
 			minutes: Math.max(1, Math.round(content.split(/\s+/).length / 200)),
 			content,
 		};
