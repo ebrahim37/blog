@@ -31,7 +31,8 @@ export const onRenderHtml = (pageContext: PageContextServer) => {
 		author,
 		feedLinks: { rss: `${author.link}/rss.xml` },
 	});
-	for (const post of POSTS) {
+	// wip posts are left out until they're finished, so they show up as new items then
+	for (const post of POSTS.filter(post => !post.wip)) {
 		const link = `${author.link}${post.href}`;
 		feed.addItem({
 			title: post.title,
