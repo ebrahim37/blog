@@ -53,7 +53,7 @@ export const Layout = ({ path, children }: { path: string, children: ReactNode }
 				<div className={styles.bar}>
 					<nav className={styles.nav} aria-label='Primary navigation'>
 						{[['/', 'blog'], ['/projects', 'projects'], ['/about', 'about']].map(([href, label]) => (
-							<a key={href} href={href} aria-current={href === path ? 'page' : undefined}>
+							<a key={href} href={href} data-label={label} aria-current={href === path ? 'page' : undefined}>
 								{label}
 							</a>
 						))}

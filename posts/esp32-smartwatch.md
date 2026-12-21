@@ -118,7 +118,7 @@ Rust (Axum) that I self-host with Podman:
 - It also proxies weather from Open-Meteo and place search from Photon/Overpass, so API credentials
   stay on the server instead of the watch.
 
-The deployment is part of my [infra-template](https://github.com/ebrahim37/infra-template/tree/main/vps1/services/rootless/watch) repo,
+The deployment is part of my [infra](https://github.com/ebrahim37/infra/tree/main/vps1/watch) repo,
 next to everything else I host.
 
 I'll update this post when the boards arrive.

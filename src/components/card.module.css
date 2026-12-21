@@ -39,15 +39,15 @@
 		svg { flex-shrink: 0; color: var(--muted-foreground); }
 	}
 
-	/* hover styles also show while pressing, for touch screens */
+	/* only cards that link somewhere; hover styles also show while pressing, for touch screens */
 	@media (hover: hover) {
-		&:hover:not(:has([data-card-action]:hover)) {
+		&:is(a, :has(.cardLink)):hover:not(:has([data-card-action]:hover)) {
 			background-color: var(--muted);
 			:is(h2, h3) { color: var(--muted-foreground); svg { color: var(--foreground); } }
 		}
 	}
 
-	&:active:not(:has([data-card-action]:active)) {
+	&:is(a, :has(.cardLink)):active:not(:has([data-card-action]:active)) {
 		background-color: var(--muted);
 		:is(h2, h3) { color: var(--muted-foreground); svg { color: var(--foreground); } }
 	}

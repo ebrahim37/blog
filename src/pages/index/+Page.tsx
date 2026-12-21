@@ -1,6 +1,7 @@
 import { CardList } from '@/components/card.tsx';
 import { Meta } from '@/components/layout.tsx';
 import { PostCard } from '@/components/post-card.tsx';
+import { UpcomingToggle } from '@/components/upcoming-toggle.tsx';
 import { POSTS } from '@/posts.ts';
 
 export default () => (
@@ -10,5 +11,6 @@ export default () => (
 		<CardList>
 			{POSTS.map(post => <PostCard key={post.slug} post={post} />)}
 		</CardList>
+		{POSTS.some(post => post.wip) && <UpcomingToggle />}
 	</>
 );

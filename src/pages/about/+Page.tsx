@@ -60,8 +60,7 @@ export default () => (
 				<p>
 					Right now I'm building a{' '}
 					<TextLink href='/posts/esp32-smartwatch'>standalone LTE smartwatch</TextLink>{' '}
-					on a custom ESP32-based circuit board, and a{' '}
-					<TextLink href='/posts/mailrr'>self-hosted mail app</TextLink>{' '}
+					on a custom ESP32-based circuit board, and a self-hosted mail app
 					that brings multiple inboxes into one place and integrates ntfy for push notifications.
 				</p>
 				<div className={styles.links}>
@@ -103,9 +102,7 @@ export default () => (
 					<TextLink external href='https://react.dev/' translate='no'>React</TextLink>,
 					and hosted on Cloudflare Pages. For fast loads and minimal requests, each
 					page is prerendered into a single HTML file with no framework JS and
-					inlined CSS/fonts. You can read more about the setup{' '}
-					<TextLink href='/posts/one-file-per-page'>here</TextLink>, or view the full
-					source{' '}
+					inlined CSS/fonts. You can view the full source{' '}
 					<TextLink external href='https://github.com/ebrahim37/blog'>on GitHub</TextLink>.
 				</p>
 			</section>

@@ -5,7 +5,7 @@ timestamp: 1797724800000
 wip: true
 ---
 
-This post will be a full write-up of [infra-template](https://github.com/ebrahim37/infra-template),
+This post will be a full write-up of [infra](https://github.com/ebrahim37/infra),
 the repo that defines every server I run. The idea: a machine's configuration lives in git, so the only
 thing worth backing up is its data. To rebuild a host from scratch I need three things: the repo,
 one [age](https://github.com/FiloSottile/age) key, and the host's `volumes/` directory.
@@ -35,5 +35,5 @@ one [age](https://github.com/FiloSottile/age) key, and the host's `volumes/` dir
   down for 10 minutes.
 - **The restore path:** what happens when a disk dies, and how long it takes to get back.
 
-The developer-machine side of my setup is in its own post:
-[NixOS development VMs on Windows and macOS](/posts/nixos-dev-vms).
+The developer-machine side of my setup is in its own repo:
+[nixos-configs](https://github.com/ebrahim37/nixos-configs).

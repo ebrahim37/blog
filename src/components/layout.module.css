@@ -12,20 +12,27 @@
 
 .nav {
 	display: flex;
-	gap: 0.25rem;
+	/* lines the first tab's text up with the page */
+	margin-left: -0.25rem;
 
 	a {
 		display: grid;
 		place-items: center;
-		height: 2.5rem;
-		min-width: 2.75rem;
-		padding-inline: 0.25rem;
-		font: 500 0.875rem/1.25rem var(--sans);
-		text-underline-offset: 4px;
+		align-content: center;
+		height: 2rem;
+		padding-inline: 0.75rem;
+		border-radius: 0.5rem;
+		font: 400 0.875rem/1.25rem var(--sans);
+		color: var(--muted-foreground);
+		transition: 0.15s var(--ease);
+		transition-property: color, background-color;
 
-		&[aria-current] { text-decoration-line: underline; }
-		@media (hover: hover) { &:hover { text-decoration-line: underline; } }
-		&:active { text-decoration-line: underline; }
+		/* an invisible bold copy keeps a tab's width the same whether or not it's current */
+		&::after { content: attr(data-label) / ''; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+
+		&[aria-current] { font-weight: 600; color: var(--primary); }
+		@media (hover: hover) { &:hover { background-color: var(--muted); } }
+		&:active { background-color: var(--muted); }
 	}
 }
 

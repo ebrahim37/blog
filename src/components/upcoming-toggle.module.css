@@ -1,0 +1,13 @@
+ul:has(+ .toggle[aria-expanded='false']) > li:has([data-wip]) { display: none; }
+
+.toggle {
+	margin-top: 0.75rem;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	transition: color 0.1s var(--ease);
+
+	@media (hover: hover) { &:hover { color: var(--foreground); } }
+	&:active { color: var(--foreground); }
+}

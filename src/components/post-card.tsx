@@ -8,7 +8,7 @@ import type { Post } from '@/posts.ts';
 import styles from './post-card.module.css';
 
 export const PostCard = ({ post }: { post: Post }) => (
-	<Card href={post.href}>
+	<Card href={post.href} data-wip={post.wip || undefined}>
 		<h2>
 			<Icon icon={post.wip ? Clock : FileText} />
 			{post.title}

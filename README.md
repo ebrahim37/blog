@@ -55,6 +55,8 @@ export const client = (button: HTMLElement) => {
 export const LikeButton = () => <button type='button' data-client='like-button'>Like</button>;
 ```
 
+## Posts
+
 Each post is a Markdown file in `posts/` with front matter for its title, subtitle, and timestamp (in ms):
 
 ```md
@@ -65,5 +67,6 @@ timestamp: 1785369600000
 ---
 ```
 
-A work-in-progress post adds `wip: true`. Its title gets a `WIP: ` prefix and a clock icon, and its
-timestamp is when it's expected to be finished, so it can be in the future ("expected in 3 months").
+A work-in-progress post adds `wip: true`. The index page hides it behind "show upcoming posts", its
+title gets a `WIP: ` prefix and a clock icon, and its timestamp is when it's expected to be finished,
+so it can be in the future ("expected in 3 months").

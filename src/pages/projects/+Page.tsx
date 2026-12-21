@@ -6,8 +6,18 @@ import { Meta } from '@/components/layout.tsx';
 import { newTab } from '@/components/text-link.tsx';
 import styles from './projects.module.css';
 
-// projects without an external href link to their (work-in-progress) post
-const PROJECTS = [
+type Project = {
+	name: string,
+	description: string,
+	period: string,
+	technologies: string[],
+	href?: string,
+	demo?: string,
+	closedSource?: boolean,
+};
+
+// an href is the project's repo, site or post on this blog; without one, its card isn't a link
+const PROJECTS: Project[] = [
 	{
 		name: 'esp32-smartwatch',
 		description: 'Standalone LTE and GPS smartwatch built on a custom 4-layer JLCPCB board using only LCSC parts, powered by an ESP32 classic and a Quectel EG916Q modem. Runs ESP-IDF/LVGL firmware and includes an OpenStreetMap-based maps app backed by a self-hosted Rust server.',
@@ -20,14 +30,13 @@ const PROJECTS = [
 		description: 'Self-hosted mail client replacing a five-container Roundcube stack with a single Rust binary and SQLite. Syncs Gmail and iCloud over IMAP into a unified inbox with multi-identity SMTP, FTS5 search, SSE updates, and ntfy notifications that can mark mail as read.',
 		period: '2026',
 		technologies: ['Rust', 'Axum', 'SQLite', 'React'],
-		href: '/posts/mailrr',
 	},
 	{
-		name: 'infra-template',
+		name: 'infra',
 		description: 'Declarative Fedora CoreOS infrastructure for my homelab and VPS using Podman Quadlets, systemd services, and SOPS-encrypted secrets, designed so any host rebuilds cleanly from config and backed-up volumes.',
 		period: '2026',
 		technologies: ['Fedora CoreOS', 'Butane', 'Podman', 'systemd'],
-		href: 'https://github.com/ebrahim37/infra-template',
+		href: 'https://github.com/ebrahim37/infra',
 	},
 	{
 		name: 'nixos-configs',
@@ -122,7 +131,7 @@ export default () => (
 		<h1>projects/</h1>
 		<CardList className={styles.grid}>
 			{PROJECTS.map(project => {
-				const external = project.href.startsWith('http');
+				const external = project.href?.startsWith('http');
 				return (
 					<Card key={project.name} external={external} hideIcon={project.closedSource} href={project.demo ? undefined : project.href}>
 						<h2>
