@@ -30,6 +30,7 @@ const PROJECTS: Project[] = [
 		description: 'Self-hosted mail client replacing a five-container Roundcube stack with a single Rust binary and SQLite. Syncs Gmail and iCloud over IMAP into a unified inbox with multi-identity SMTP, FTS5 search, SSE updates, and ntfy notifications that can mark mail as read.',
 		period: '2026',
 		technologies: ['Rust', 'Axum', 'SQLite', 'React'],
+		href: 'https://github.com/ebrahim37/mailrr',
 	},
 	{
 		name: 'infra',

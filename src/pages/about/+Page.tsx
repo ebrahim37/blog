@@ -60,7 +60,8 @@ export default () => (
 				<p>
 					Right now I'm building a{' '}
 					<TextLink href='/posts/esp32-smartwatch'>standalone LTE smartwatch</TextLink>{' '}
-					on a custom ESP32-based circuit board, and a self-hosted mail app
+					on a custom ESP32-based circuit board, and a self-hosted{' '}
+					<TextLink external href='https://github.com/ebrahim37/mailrr'>mail app</TextLink>{' '}
 					that brings multiple inboxes into one place and integrates ntfy for push notifications.
 				</p>
 				<div className={styles.links}>
